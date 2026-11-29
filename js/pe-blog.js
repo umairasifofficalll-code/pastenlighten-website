@@ -107,7 +107,9 @@
     if (!j) { if (isDynamic) showMissing(); return; }          // server unreachable: keep the original page
     if (j.notFound) { showMissing(); return; }
     var p = j.post;
-    hero(p);
+    // Original article pages keep their own (search-optimised) title, heading and description
+    // unless the team has edited the article in the dashboard.
+    if (isDynamic || p.customBody) hero(p);
     var art = document.querySelector('main article');
     if (isDynamic) {
       var when = document.querySelector('[data-post-date]');
