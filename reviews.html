@@ -114,6 +114,8 @@
     <section class="max-w-6xl mx-auto px-4 pt-10" aria-labelledby="momentsHeading">
       <p class="text-accent-gold font-bold tracking-widest text-[11px] uppercase">On the road with our guests</p>
       <h2 id="momentsHeading" class="font-cinzel text-2xl font-bold text-brand-900 mt-1">Moments from our tours</h2>
+      <div id="guestMoments" class="hidden mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="mt-4 text-center"><button id="guestMomentsMore" type="button" class="hidden px-5 py-2.5 rounded-full border border-brand-800 text-brand-800 font-semibold hover:bg-brand-800 hover:text-white transition">Show more moments</button></div>
       <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <figure class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
           <a href="blog/lahore-heritage-tour-guests-tajikistan-ukraine.html"><img src="images/guests-tajikistan-ukraine-lahore-sm.webp" srcset="images/guests-tajikistan-ukraine-lahore-sm.webp 720w, images/guests-tajikistan-ukraine-lahore.webp 1200w" sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" alt="Three guests from Tajikistan and Ukraine with their Past Enlighten guide among the colourful havelis of Fort Road, Lahore" class="w-full aspect-[4/3] object-cover" style="object-position:50% 72%" loading="lazy" decoding="async"></a>
@@ -275,6 +277,39 @@
 
 <script src="js/pe-backend.js?v=20261113-1"></script>
 <script src="js/pe-google-reviews.js?v=20261117-1"></script>
+<script>
+/* Guest moments: photos and videos the team adds in the admin (Guest moments), newest posts first. */
+(function () {
+  var API = 'https://pastenlighten.com/pe-api/api/moments', PAGE = 9, shown = PAGE, list = [];
+  var grid = document.getElementById('guestMoments'), more = document.getElementById('guestMomentsMore');
+  if (!grid) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function own(u) { return /^https:\/\/pastenlighten\.com\/(images\/|videos\/|pe-api\/media\/)[A-Za-z0-9._\/-]+$/.test(u || '') ? u : ''; }
+  function small(u) { return /\/images\/guest-moment-\d+\.webp$/.test(u) ? u.replace(/\.webp$/, '-sm.webp') : u; }
+  function card(m) {
+    var src = own(m.src); if (!src) return '';
+    var media = m.kind === 'video'
+      ? '<video class="w-full bg-black" style="aspect-ratio:9/16;max-height:560px" controls playsinline preload="none"' + (own(m.poster) ? ' poster="' + esc(own(m.poster)) + '"' : '') + ' aria-label="' + esc(m.alt || m.caption) + '"><source src="' + esc(src) + '" type="video/mp4">Your browser can\'t play this video.</video>'
+      : '<img src="' + esc(small(src)) + '" srcset="' + esc(small(src)) + ' 720w, ' + esc(src) + ' 1400w" sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" alt="' + esc(m.alt || m.caption) + '" class="w-full aspect-[4/5] object-cover" loading="lazy" decoding="async">';
+    return '<figure class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">' + media +
+      '<figcaption class="p-4 text-sm text-slate-700"><strong class="block text-brand-900">' + esc(m.caption) + '</strong>' + esc(m.place || '') + '</figcaption></figure>';
+  }
+  function render() {
+    grid.innerHTML = list.slice(0, shown).map(card).join('');
+    grid.classList.toggle('hidden', !grid.innerHTML);
+    more.classList.toggle('hidden', list.length <= shown);
+  }
+  more.addEventListener('click', function () { shown += PAGE; render(); });
+  document.addEventListener('play', function (e) {
+    if (e.target.tagName === 'VIDEO') document.querySelectorAll('video').forEach(function (v) { if (v !== e.target) v.pause(); });
+  }, true);
+  fetch(API, { mode: 'cors', credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { list = d && Array.isArray(d.moments) ? d.moments : []; render(); })
+    .catch(function () {});
+})();
+</script>
+
 <script>
 (function () {
   'use strict';
