@@ -1,3 +1,10 @@
+/* The old GitHub Pages copy of this site sends every visitor (and Google) to the real address. */
+(function () {
+  if (/\.github\.io$/i.test(location.hostname)) {
+    var path = location.pathname.replace(/^\/pastenlighten-website/, '') || '/';
+    location.replace('https://pastenlighten.com' + path + location.search + location.hash);
+  }
+})();
 /* Past Enlighten – Google Analytics 4 loader.
    Paste your GA4 Measurement ID (looks like G-ABCDE12345) between the quotes below.
    While it is empty nothing is loaded and nothing is tracked.
