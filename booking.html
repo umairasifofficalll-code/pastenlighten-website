@@ -206,9 +206,9 @@
               <p id="phoneErr" class="err">Please enter a phone number with country code, e.g. +92 300 1234567.</p>
             </div>
             <div>
-              <label class="label" for="email">Email <span class="normal-case font-medium text-slate-400">(optional)</span></label>
-              <input id="email" name="email" type="email" class="field" autocomplete="email" aria-describedby="emailErr">
-              <p id="emailErr" class="err">That email address doesn't look right.</p>
+              <label class="label" for="email">Email <span class="text-red-600" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" class="field" autocomplete="email" required aria-required="true" aria-describedby="emailErr">
+              <p id="emailErr" class="err">Please enter a valid email address so we can confirm your booking.</p>
             </div>
             <div>
               <label class="label" for="language">Guide language</label>
@@ -569,7 +569,7 @@
     var digits = $('phone').value.replace(/\D/g, '');
     if (setErr('phone', digits.length < 8 || digits.length > 15)) bad.push('phone');
     var em = $('email').value.trim();
-    if (setErr('email', !!em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))) bad.push('email');
+    if (setErr('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))) bad.push('email');
     if (setErr('consent', !$('consent').checked)) bad.push('consent');
     if (bad.length) { $(bad[0]).focus(); $(bad[0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     return !bad.length;
