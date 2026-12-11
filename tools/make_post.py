@@ -69,7 +69,7 @@ def build(spec):
     v = spec.get('video')
     if v:
         article['video'] = [{"@type": "VideoObject", "name": v['name'], "description": v['description'],
-                             "thumbnailUrl": f"{SITE}/{v['poster']}", "uploadDate": v['uploadDate'],
+                             "thumbnailUrl": f"{SITE}/{v['poster']}", "uploadDate": (v['uploadDate'] if 'T' in v['uploadDate'] else v['uploadDate'] + "T12:00:00+05:00"),
                              "contentUrl": f"{SITE}/{v['src']}", "duration": v['duration']}]
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
