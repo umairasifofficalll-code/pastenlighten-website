@@ -1,6 +1,22 @@
 {
   "videos": [
     {
+      "id": "2026-12-11-lahore-tour-guide-moment",
+      "type": "file",
+      "src": "videos/guest-review-lahore-guide.mp4",
+      "poster": "videos/guest-review-lahore-guide-poster.webp",
+      "portrait": true,
+      "name": "On our Lahore tour with Bilawal",
+      "country": "",
+      "tour": "Lahore heritage tour",
+      "date": "2026-12",
+      "quote": "",
+      "consent": true,
+      "published": true,
+      "addedAt": "2026-12-14T14:00:00+05:00",
+      "addedBy": "site owner (permission confirmed by owner)"
+    },
+    {
       "id": "2026-10-15-guests-lahore-tour",
       "type": "file",
       "src": "videos/guest-review-lahore.mp4",
