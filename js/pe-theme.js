@@ -120,14 +120,11 @@
     var h = t.hero || {}, home = document.getElementById('home');
     if (!home) return;
     var h1 = home.querySelector('h1');
-    if (h1 && h.title && h.highlight) {
-      if (!h1.dataset.peOrig) h1.dataset.peOrig = h1.innerHTML;
-      h1.textContent = '';
-      h1.appendChild(document.createTextNode(h.title + ' '));
-      h1.appendChild(document.createElement('br'));
-      var sp = el('span', 'text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-100', h.highlight);
-      h1.appendChild(sp);
-      h1.removeAttribute('data-i18n');
+    // Search engines read the H1, so it keeps the page's own heading ("Lahore & Pakistan Tours with a Local Guide").
+    // The campaign headline from Admin is shown as a line above it instead of replacing it.
+    if (h1 && h.title && h.highlight && !home.querySelector('.pe-hero-campaign')) {
+      var camp = el('p', 'pe-hero-campaign font-cinzel text-xl sm:text-3xl font-bold tracking-wide text-amber-300 mb-3 uppercase', h.title + ' ' + h.highlight);
+      h1.parentElement.insertBefore(camp, h1);
     }
     var p = home.querySelector('[data-i18n="hero_desc"]') || (h1 && h1.nextElementSibling);
     if (p && h.subtitle) { p.textContent = h.subtitle; p.removeAttribute('data-i18n'); }

@@ -623,7 +623,12 @@
         pickup: needsPickup(t) ? val('pickup') : 'Meeting point: ' + meetingText(t), stay: t && t.multi ? val('stay') : '',
         name: val('name'), country: val('country'), phone: val('phone'), email: val('email'),
         language: val('language'), heard: val('heard'), notes: val('notes'), consent: $('consent').checked, via: lastVia,
-        extras: window.PEBooking ? PEBooking.extras(form).list : []
+        extras: window.PEBooking ? PEBooking.extras(form).list : [],
+        // price shown to the guest at the time of the request (estimate, confirmed in writing later)
+        price_per_person: lastEstimate ? 'US$' + lastEstimate.pp + ' (' + lastEstimate.label + ')' : '',
+        car_fee: lastEstimate && lastEstimate.car ? 'US$' + lastEstimate.car : '',
+        estimated_total: lastEstimate ? 'US$' + Math.round(lastEstimate.total).toLocaleString('en-US') : 'To be quoted',
+        price: lastEstimate ? 'US$' + Math.round(lastEstimate.total).toLocaleString('en-US') : 'To be quoted'
       };
   }
   function confirmDetails(t) {
