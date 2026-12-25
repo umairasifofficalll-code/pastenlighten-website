@@ -152,7 +152,7 @@ window.PE_PRICES = {
       "hotel pickup in Lahore"
     ]
   },
-  "L8": {
+  "lahore-two-day-heritage": {
     "name": "Lahore in Two Days: Heritage, Gardens & Wagah",
     "region": "Lahore",
     "duration": "2 full days",
@@ -171,7 +171,7 @@ window.PE_PRICES = {
       "shoe basket charges at mosques"
     ]
   },
-  "L9": {
+  "lahore-night-heritage-food": {
     "name": "Lahore Night Heritage & Food Tour",
     "region": "Lahore",
     "duration": "Evening, 7:30 pm to 10:30 pm (Mon to Thu)",
@@ -187,7 +187,7 @@ window.PE_PRICES = {
       "street food tasting"
     ]
   },
-  "L10": {
+  "punjab-village-life": {
     "name": "Punjab Village Life Tour",
     "region": "Lahore",
     "duration": "Full day, about 6 to 7 hours",
