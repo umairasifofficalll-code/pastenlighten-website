@@ -22,7 +22,7 @@
   var SAFE_ID = /^[A-Za-z0-9-]{1,60}$/;
   var applied = null;
   // Tours that have their own page at tours/<slug>.html (built by tools/build-tour-pages.js), keyed by tour ID or itinerary key.
-  var PAGES = window.PE_TOUR_PAGES = {"L-WALK":"lahore-heritage-walk","L1":"lahore-full-day","L2":"walled-city-rickshaw","L3":"museums-fort","L4":"sufi-night","L5":"shopping","L6":"shahdara","L7":"sheikhupura","I1":"islamabad","N-NARAN":"naran-kaghan","N-SWAT":"swat-malam-jabba","N-NEELUM":"neelum-kashmir","N1":"hunza","N2":"skardu","N3":"fairy-meadows","N5":"grand-northern-16-day","S1":"bahawalpur","S2":"harappa-multan","lahore":"lahore-heritage-walk","naran":"naran-kaghan","swat":"swat-malam-jabba","kashmir":"neelum-kashmir"};
+  var PAGES = window.PE_TOUR_PAGES = {"L-WALK":"lahore-heritage-walk","L1":"lahore-full-day","L2":"walled-city-rickshaw","L3":"museums-fort","L4":"sufi-night","L5":"shopping","L6":"shahdara","L7":"sheikhupura","L8":"lahore-two-day-heritage","L9":"lahore-night-heritage-food","L10":"punjab-village-life","I1":"islamabad","N-NARAN":"naran-kaghan","N-SWAT":"swat-malam-jabba","N-NEELUM":"neelum-kashmir","N1":"hunza","N2":"skardu","N3":"fairy-meadows","N5":"grand-northern-16-day","S1":"bahawalpur","S2":"harappa-multan","lahore":"lahore-heritage-walk","naran":"naran-kaghan","swat":"swat-malam-jabba","kashmir":"neelum-kashmir"};
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
