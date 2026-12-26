@@ -379,7 +379,7 @@ html.dark-mode .bg-accent-gold.text-brand-900,html.dark-mode .bg-accent-amber.te
   </style>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  
 
   <!-- Desktop navigation compactness fix -->
   <style>
@@ -396,12 +396,12 @@ html.dark-mode .bg-accent-gold.text-brand-900,html.dark-mode .bg-accent-amber.te
   </style>
 
 
-<script src="js/prices.js?v=20261028-2"></script>
-<script src="js/pe-booking-settings.js?v=20261113-1"></script>
-<script src="js/pe-catalog.js?v=20261113-1"></script>
-<script src="js/noor-knowledge.js?v=20261025-2"></script>
-<script src="js/pe-backend.js?v=20261113-1"></script>
-<script src="js/booking-confirm.js?v=20261027-1" defer></script>
+
+
+
+
+
+
 <style>.pe-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;opacity:0}</style>
 <style id="map-render-fix">
   #tourMap { width: 100%; max-width: 100%; overflow: hidden; }
@@ -445,8 +445,8 @@ main article a:hover { color: #92400e; }
 .pe-vid-ph{display:flex;align-items:center;justify-content:center;height:100%;color:#fde68a;font-size:11px;font-weight:700}
 html.dark-mode .pe-intro-points li{color:#e5e7eb}
 </style>
-<script src="js/pe-theme.js?v=20261223-1"></script>
-<script src="js/pe-analytics.js?v=20261129-1" defer></script>
+
+
 <style>#langPickerToggle{min-width:28px;min-height:28px}#langSearch{min-height:28px}footer ul button{min-height:28px;padding:3px 0}</style>
 </head>
 
@@ -2134,28 +2134,8 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
         <p class="mt-3 text-xs text-slate-500"><i class="fa-solid fa-newspaper text-amber-600" aria-hidden="true"></i> Featured on Peek: <a class="underline font-semibold text-brand-800" href="https://www.peek.com/lahore-punjab-pakistan/r0wjag/exploring-lahores-cultural-heritage-a-journey-through-time/ar0em8d6m" target="_blank" rel="noopener">“Exploring Lahore’s Cultural Heritage: A Journey Through Time”</a></p>
       </div>
     </div>
-    <script src="js/pe-google-reviews.js?v=20261117-1"></script>
-    <script>
-    (function () {
-      // Google rating, count and three reviews for the home page: live from Google plus the saved copy (js/pe-google-reviews.js).
-      var PICK = ['Derek Homsher', 'ravinder dhesi', 'A V'];
-      function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-      window.PEGoogleReviews.load().then(function (g) {
-        if (!g || !g.reviews) return;
-        var sec = document.getElementById('testimonials');
-        sec.querySelector('[data-g-rating]').textContent = Number(g.rating).toFixed(1);
-        sec.querySelector('[data-g-count]').textContent = g.count + ' reviews';
-        var list = PICK.map(function (n) { return g.reviews.filter(function (r) { return r.name === n; })[0]; }).filter(Boolean);
-        document.getElementById('homeReviews').innerHTML = list.map(function (r) {
-          var t = r.text.length > 260 ? r.text.slice(0, 250).replace(/\s+\S*$/, '') + '…' : r.text;
-          return '<figure class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm flex flex-col">' +
-            '<div class="flex items-center justify-between"><span class="text-amber-500" role="img" aria-label="5 out of 5 stars">★★★★★</span><i class="fa-brands fa-google text-slate-400" role="img" aria-label="Google review"></i></div>' +
-            '<blockquote class="text-sm text-slate-700 leading-relaxed mt-2 flex-1">“' + esc(t) + '”</blockquote>' +
-            '<figcaption class="mt-3 text-sm font-bold text-slate-800">' + esc(r.name) + '</figcaption></figure>';
-        }).join('');
-      }).catch(function () {});
-    })();
-    </script>
+    
+    
   </section>
 
   <section id="about" class="py-12 bg-white">
@@ -4170,77 +4150,16 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 
 
-<script>
-(function(){
-window.embeddedImages = {"3941xh3941xh3941":"images/lahore-fort-sm.webp","csuzjxcsuzjxcsuz":"images/lahore-walled-city-delhi-gate-sm.webp","qsz7iyqsz7iyqsz7":"images/neelum-valley-sm.webp","fortRoadFoodStreet":"images/lahore-food-sm.webp","delhiGate":"images/lahore-walled-city-delhi-gate-sm.webp","shahiHammam":"images/shahi-hammam-sm.webp","wazirKhanMosque":"images/wazir-khan-mosque-sm.webp","babusarTop":"images/babusar-pass-sm.webp","skarduValley":"images/skardu-shangrila-sm.webp","deosaiNationalPark":"images/deosai-national-park-sm.webp","fairyMeadows":"images/fairy-meadows-nanga-parbat-sm.webp","hunzaValley":"images/hunza-valley-sm.webp","adventureExperience":"images/traveller-mountain-road-sm.webp","pakistaniFoodCulture":"images/lahore-food-sm.webp","guidedTourExperience":"images/walled-city-bazaar-gate-sm.webp","guidePortrait":"images/walled-city-spice-bazaar-sm.webp","gandharaHeritage":"images/mughal-heritage-arches-sm.webp","shardaPeethNew":"images/neelum-valley-sm.webp","islamabadFaisalMosque":"images/islamabad-faisal-mosque-sm.webp","arangKel":"images/neelum-valley-sm.webp","malamJabbaNew":"images/swat-valley-sm.webp","whitePalaceSwat":"images/swat-valley-sm.webp","kt5qfekt5qfekt5q":"images/lahore-fort-sm.webp","9k4jmh9k4jmh9k4j":"images/badshahi-mosque-sm.webp","n0av2in0av2in0av":"images/hunza-valley-sm.webp"};
-function loadEmbeddedImages(){document.querySelectorAll('img[src^="embedded-image:"]').forEach(function(img){const key=img.getAttribute('src').slice('embedded-image:'.length);if(embeddedImages[key])img.src=embeddedImages[key];});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadEmbeddedImages);else loadEmbeddedImages();
-})();
-</script>
-
-<script>
-function openImageLightbox(src, title) {
-  const existing = document.getElementById('destinationImageLightbox');
-  const box = existing || document.createElement('div');
-  if (!existing) {
-    box.id = 'destinationImageLightbox';
-    box.className = 'lightbox';
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', 'Destination image preview');
-    box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close image preview" onclick="closeImageLightbox()">&times;</button><div style="display:flex;flex-direction:column;align-items:center;gap:10px;max-width:96vw"><img id="destinationImageLightboxImg" alt="" loading="lazy" decoding="async"><p id="destinationImageLightboxTitle" style="color:white;text-align:center;font-weight:700"></p></div>';
-    box.addEventListener('click', function(event){ if(event.target===box) closeImageLightbox(); });
-    document.body.appendChild(box);
-  }
-  const image = document.getElementById('destinationImageLightboxImg');
-  const caption = document.getElementById('destinationImageLightboxTitle');
-  image.src = src.startsWith('embedded-image:') && window.embeddedImages ? (window.embeddedImages[src.slice(15)] || src) : src;
-  caption.textContent = title || '';
-  box.classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-function closeImageLightbox(){const box=document.getElementById('destinationImageLightbox');if(box)box.classList.remove('show');document.body.style.overflow='';}
-document.addEventListener('keydown',function(event){if(event.key==='Escape')closeImageLightbox();});
-</script>
-
-<script>(function(){const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.async=true;s.setAttribute('data-google-translate','true');document.head.appendChild(s);})();</script>
-
-<script id="past-enlighten-booking-and-measurement">
-(function () {
-  const whatsappNumber = '923344770455';
-  function track(eventName, params) {
-    if (typeof window.gtag === 'function') window.gtag('event', eventName, params || {});
-  }
-  function addTourBookingLinks() {
-    document.querySelectorAll('#toursContainer .tour-card').forEach(function (card) {
-      if (card.querySelector('.tour-whatsapp-cta')) return;
-      const heading = card.querySelector('h3');
-      const title = heading ? heading.textContent.trim() : 'Pakistan tour';
-      const anchor = document.createElement('a');
-      anchor.className = 'tour-whatsapp-cta inline-flex items-center justify-center gap-2 w-full mt-2 px-3 py-2 rounded-lg border border-emerald-600 text-emerald-800 hover:bg-emerald-50 text-xs font-bold transition';
-      anchor.href = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello Past Enlighten, I would like to enquire about: ' + title + '. Please share availability, duration, inclusions and final price.');
-      anchor.target = '_blank';
-      anchor.rel = 'noopener noreferrer';
-      anchor.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book on WhatsApp';
-      const content = card.querySelector('.p-4') || card;
-      content.appendChild(anchor);
-    });
-  }
-  document.addEventListener('click', function (event) {
-    const wa = event.target.closest('a[href*="wa.me/"]');
-    if (wa) track('whatsapp_click', {link_url: wa.href});
-  });
-  document.addEventListener('submit', function (event) {
-    if (event.target.closest('#bookingModal, #bookingForm, form')) track('booking_form_submit', {form_id: event.target.id || 'booking-form'});
-  });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTourBookingLinks);
-  else addTourBookingLinks();
-  document.addEventListener('pe:catalog', function () { setTimeout(addTourBookingLinks, 0); });   // tours added in the admin dashboard
-})();
-</script>
 
 
-  <script src="js/pe-intro.js?v=20261113-1" defer></script>
+
+
+
+
+
+
+
+  
   
 </body>
 </html>
