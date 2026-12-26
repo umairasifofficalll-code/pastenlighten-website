@@ -64,6 +64,8 @@ const TIERS = [
 ];
 const REGION_LABEL = { lahore: 'Lahore', islamabad: 'Islamabad', 'northern-pakistan': 'Northern Pakistan', 'south-punjab': 'South Punjab' };
 
+const TRUST = `<p class="mt-4 text-sm text-slate-600"><i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i> Rated 5.0 on Google from 41 reviews (checked 31 Oct 2026) · <a href="https://www.google.com/maps/place/PastenlightenTours/@31.5861793,74.3141325,17z/data=!4m8!3m7!1s0xa16ae1387f0138cf:0xbfedd58c36e4af7a!8m2!3d31.5861793!4d74.3141325!9m1!1b1!16s%2Fg%2F11x7pqtqcw?hl=en" class="underline" target="_blank" rel="noopener">read them on Google</a> · Led by <a href="../guide.html" class="underline">Bilawal</a></p>`;
+
 function page(card) {
   const p = PRICES.tours[card.id];
   const d = DETAILS[DETAILS_KEY[card.id] || card.id] || {};
@@ -72,8 +74,9 @@ function page(card) {
   const summary = text(card.summary);
   const big = card.image.replace(/-sm\.webp$/, '.webp');
   const url = 'https://pastenlighten.com/tours/' + card.slug + '.html';
-  const title = name + ' | Private Tour from ' + p.start + ' | Past Enlighten';
-  const desc = (summary + ' ' + cap(p.duration) + ', from ' + usd(p.solo) + ' per person. Book online or on WhatsApp.').slice(0, 300);
+  const ov = (NEW[card.id] && NEW[card.id].seo) || {};
+  const title = ov.title || (name + ' | Private Tour from ' + p.start + ' | Past Enlighten');
+  const desc = ov.desc || (summary + ' ' + cap(p.duration) + ', from ' + usd(p.solo) + ' per person. Book online or on WhatsApp.').slice(0, 300);
   const wa = 'https://wa.me/923344770455?text=' + encodeURIComponent("Hello Past Enlighten, I'd like to ask about the " + name + '.');
   const related = cards.filter((c) => c.section === card.section && c.id !== card.id).slice(0, 3);
   const about = [d.history, d.specialThings && ('Highlights include ' + d.specialThings.replace(/\.$/, '') + '.')].filter(Boolean);
@@ -170,6 +173,7 @@ function page(card) {
         ${about.length ? `<section>
           <h2 class="font-cinzel text-2xl font-bold text-brand-900">About this tour</h2>
           ${about.map((a) => `<p class="mt-3 text-slate-700 leading-relaxed">${esc(a)}</p>`).join('\n          ')}
+          ${ov.trust ? TRUST : ''}
         </section>` : ''}
         ${(d.highlights || []).length ? `<section>
           <h2 class="font-cinzel text-2xl font-bold text-brand-900">What you'll see</h2>
@@ -245,6 +249,7 @@ function page(card) {
 // ---------------------------------------------------------------- write
 let n = 0;
 for (const card of cards) {
+  if (ONLY.length && !ONLY.includes(card.slug)) continue;
   if (!PRICES.tours[card.id]) { console.warn('skip (no price):', card.id); continue; }
   fs.writeFileSync(path.join(ROOT, 'tours', card.slug + '.html'), page(card));
   n++;
