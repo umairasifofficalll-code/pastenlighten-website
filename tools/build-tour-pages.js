@@ -35,6 +35,9 @@ for (; end < home.length; end++) {
   else if (home[end] === '}' && --depth === 0) break;
 }
 const DETAILS = vm.runInNewContext('(' + home.slice(start, end + 1) + ')');
+const NEW = JSON.parse(read('tools/new-tours.json'));
+for (const k of Object.keys(NEW)) DETAILS[k] = NEW[k].details;
+const ONLY = process.argv.slice(2);
 const DETAILS_KEY = { 'L-WALK': 'lahore', 'N-NARAN': 'naran', 'N-SWAT': 'swat', 'N-NEELUM': 'kashmir' };
 
 const listing = read('tours/index.html');
@@ -46,6 +49,8 @@ for (const m of listing.matchAll(/<article id="([^"]+)"[\s\S]*?<img src="\.\.\/(
   const region = /<section id="([^"]+)"/.exec(listing.slice(section))[1];
   cards.push({ slug: m[1], book: book ? book[1] : m[1], image: m[2], summary: m[4], id: m[5], guide: guide ? guide[1] : '', section: region });
 }
+
+for (const c of cards) if (NEW[c.id] && !c.guide) c.guide = NEW[c.id].guide;
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s == null ? '' : s)
@@ -59,6 +64,8 @@ const TIERS = [
 ];
 const REGION_LABEL = { lahore: 'Lahore', islamabad: 'Islamabad', 'northern-pakistan': 'Northern Pakistan', 'south-punjab': 'South Punjab' };
 
+const TRUST = `<p class="mt-4 text-sm text-slate-600"><i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i> Rated 5.0 on Google from 41 reviews (checked 31 Oct 2026) · <a href="https://www.google.com/maps/place/PastenlightenTours/@31.5861793,74.3141325,17z/data=!4m8!3m7!1s0xa16ae1387f0138cf:0xbfedd58c36e4af7a!8m2!3d31.5861793!4d74.3141325!9m1!1b1!16s%2Fg%2F11x7pqtqcw?hl=en" class="underline" target="_blank" rel="noopener">read them on Google</a> · Led by <a href="../guide.html" class="underline">Bilawal</a></p>`;
+
 function page(card) {
   const p = PRICES.tours[card.id];
   const d = DETAILS[DETAILS_KEY[card.id] || card.id] || {};
@@ -67,8 +74,9 @@ function page(card) {
   const summary = text(card.summary);
   const big = card.image.replace(/-sm\.webp$/, '.webp');
   const url = 'https://pastenlighten.com/tours/' + card.slug + '.html';
-  const title = name + ' | Private Tour from ' + p.start + ' | Past Enlighten';
-  const desc = (summary + ' ' + cap(p.duration) + ', from ' + usd(p.solo) + ' per person. Book online or on WhatsApp.').slice(0, 300);
+  const ov = (NEW[card.id] && NEW[card.id].seo) || {};
+  const title = ov.title || (name + ' | Private Tour from ' + p.start + ' | Past Enlighten');
+  const desc = ov.desc || (summary + ' ' + cap(p.duration) + ', from ' + usd(p.solo) + ' per person. Book online or on WhatsApp.').slice(0, 300);
   const wa = 'https://wa.me/923344770455?text=' + encodeURIComponent("Hello Past Enlighten, I'd like to ask about the " + name + '.');
   const related = cards.filter((c) => c.section === card.section && c.id !== card.id).slice(0, 3);
   const about = [d.history, d.specialThings && ('Highlights include ' + d.specialThings.replace(/\.$/, '') + '.')].filter(Boolean);
@@ -165,6 +173,7 @@ function page(card) {
         ${about.length ? `<section>
           <h2 class="font-cinzel text-2xl font-bold text-brand-900">About this tour</h2>
           ${about.map((a) => `<p class="mt-3 text-slate-700 leading-relaxed">${esc(a)}</p>`).join('\n          ')}
+          ${ov.trust ? TRUST : ''}
         </section>` : ''}
         ${(d.highlights || []).length ? `<section>
           <h2 class="font-cinzel text-2xl font-bold text-brand-900">What you'll see</h2>
@@ -177,14 +186,15 @@ function page(card) {
           <ul class="mt-4 grid sm:grid-cols-2 gap-2">
             ${p.includes.map((x) => `<li class="flex gap-2 text-slate-700"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>${esc(cap(x))}</span></li>`).join('\n            ')}
           </ul>
-          <p class="mt-4 text-sm text-slate-600">Not included: meals unless listed, personal expenses and tips. ${esc(PRICES.childPolicy || '')}</p>
+          <p class="mt-4 text-sm text-slate-600">${d.notIncluded ? esc(d.notIncluded) : 'Not included: meals unless listed, personal expenses and tips.'} ${esc(PRICES.childPolicy || '')}</p>
         </section>
         <section>
           <h2 class="font-cinzel text-2xl font-bold text-brand-900">Good to know</h2>
           <ul class="mt-4 space-y-2 text-slate-700 list-disc pl-5">
-            <li>Private for just you and your group by default${p.prices.shared != null ? ', or join a shared small group at the shared price' : ''}. Ask us to adjust the route or timing.</li>
+            <li>${d.flat ? 'Priced per person at one flat rate for any group size. Ask us about timing and the route.' : 'Private for just you and your group by default' + (p.prices.shared != null ? ', or join a shared small group at the shared price' : '') + '. Ask us to adjust the route or timing.'}</li>
             ${/Lahore|Islamabad|South Punjab/.test(p.region) ? '<li>Dress modestly for mosques and shrines (shoulders and knees covered); women may want a light scarf. Shoes come off inside.</li>' : '<li>Mountain roads can close for weather or landslides; we keep a flexible plan and tell you early about any change.</li>'}
-            <li>Meeting point: we confirm your exact meeting point or hotel pickup in your written quote. Our base is on Fort Road in Lahore's Walled City (<a class="font-semibold text-brand-800 underline" href="https://maps.google.com/?cid=13829944828917755770" target="_blank" rel="noopener">see us on Google Maps</a>).</li>
+            ${(d.good || []).map((g) => '<li>' + esc(g) + '</li>').join('\n            ')}
+            <li>${d.meeting ? esc(d.meeting) + ' ' : ''}We confirm your exact meeting point or pickup in your written quote. Our base is on Fort Road in Lahore's Walled City (<a class="font-semibold text-brand-800 underline" href="https://maps.google.com/?cid=13829944828917755770" target="_blank" rel="noopener">see us on Google Maps</a>).</li>
             ${card.guide ? `<li>Read our free guide before you go: <a class="font-semibold text-brand-800 underline" href="../${card.guide}">travel tips for this trip</a>.</li>` : ''}
           </ul>
         </section>
@@ -200,7 +210,7 @@ function page(card) {
             ${TIERS.filter(([k]) => p.prices[k] != null).map(([k, label]) => `<tr class="border-t border-stone-100"><th scope="row" class="py-1.5 text-left font-medium text-slate-600">${label}</th><td class="py-1.5 text-right font-bold text-brand-900" data-pe-tier="${k}">${usd(p.prices[k])}</td></tr>`).join('\n            ')}
           </tbody>
         </table>
-        <p class="mt-2 text-[11px] text-slate-500">Per person, in US$. Entry tickets included.</p>
+        <p class="mt-2 text-[11px] text-slate-500">Per person, in US$. ${d.flat ? 'Same price for any group size.' : 'Entry tickets included.'}</p>
         <a href="../booking.html?tour=${card.book}" class="mt-4 w-full inline-flex justify-center items-center gap-2 bg-brand-800 hover:bg-brand-900 text-white font-bold px-4 py-3 rounded-full"><i class="fa-solid fa-calendar-check text-amber-400"></i> Book this tour</a>
         <a href="${esc(wa)}" class="mt-2 w-full inline-flex justify-center items-center gap-2 border border-emerald-600 text-emerald-700 font-bold px-4 py-3 rounded-full hover:bg-emerald-50" rel="noopener" target="_blank"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</a>
       </aside>
@@ -239,6 +249,7 @@ function page(card) {
 // ---------------------------------------------------------------- write
 let n = 0;
 for (const card of cards) {
+  if (ONLY.length && !ONLY.includes(card.slug)) continue;
   if (!PRICES.tours[card.id]) { console.warn('skip (no price):', card.id); continue; }
   fs.writeFileSync(path.join(ROOT, 'tours', card.slug + '.html'), page(card));
   n++;
