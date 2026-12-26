@@ -152,6 +152,59 @@ window.PE_PRICES = {
       "hotel pickup in Lahore"
     ]
   },
+  "lahore-two-day-heritage": {
+    "name": "Lahore in Two Days: Heritage, Gardens & Wagah",
+    "region": "Lahore",
+    "duration": "2 full days",
+    "start": "Lahore",
+    "solo": 260,
+    "prices": {"solo": 260, "twoTraveller": 240, "threeToFour": 210, "fiveToEight": 190, "ninePlus": 165},
+    "entryTickets": true,
+    "singleSupplement": false,
+    "season": "",
+    "includes": [
+      "private licensed English-speaking guide on both days",
+      "private AC car with driver",
+      "fuel, tolls and parking",
+      "hotel pick-up and drop-off both days",
+      "all sightseeing entrance tickets on the itinerary",
+      "shoe basket charges at mosques"
+    ]
+  },
+  "lahore-night-heritage-food": {
+    "name": "Lahore Night Heritage & Food Tour",
+    "region": "Lahore",
+    "duration": "Evening, 7:30 pm to 10:30 pm (Mon to Thu)",
+    "start": "Lahore",
+    "solo": 85,
+    "prices": {"solo": 85, "twoTraveller": 85, "threeToFour": 85, "fiveToEight": 85, "ninePlus": 85},
+    "entryTickets": true,
+    "singleSupplement": false,
+    "season": "",
+    "includes": [
+      "licensed English-speaking guide",
+      "entrance tickets to Lahore Fort and Sheesh Mahal",
+      "street food tasting"
+    ]
+  },
+  "punjab-village-life": {
+    "name": "Punjab Village Life Tour",
+    "region": "Lahore",
+    "duration": "Full day, about 6 to 7 hours",
+    "start": "Lahore",
+    "solo": 185,
+    "prices": {"solo": 185, "twoTraveller": 165, "threeToFour": 145, "fiveToEight": 135, "ninePlus": 120},
+    "entryTickets": false,
+    "singleSupplement": false,
+    "season": "",
+    "includes": [
+      "private licensed English-speaking guide",
+      "private AC car with driver, fuel and tolls",
+      "hotel pick-up and drop-off",
+      "horse riding and boat ride",
+      "home-cooked village lunch on a chulha, with tea"
+    ]
+  },
   "I1": {
     "name": "Islamabad & Rawalpindi Full Day City Tour",
     "region": "Islamabad",
