@@ -187,6 +187,23 @@ window.PE_PRICES = {
       "street food tasting"
     ]
   },
+  "basant-rooftop-lahore": {
+    "name": "Basant Rooftop Party in Lahore",
+    "region": "Lahore",
+    "duration": "Festival day, 12 to 14 March 2027",
+    "start": "Lahore",
+    "solo": 60,
+    "prices": {"solo": 60, "twoTraveller": 60, "threeToFour": 60, "fiveToEight": 60, "ninePlus": 60},
+    "entryTickets": false,
+    "singleSupplement": false,
+    "season": "12 to 14 March 2027",
+    "includes": [
+      "rooftop for your group",
+      "food",
+      "kites and string",
+      "DJ"
+    ]
+  },
   "punjab-village-life": {
     "name": "Punjab Village Life Tour",
     "region": "Lahore",
