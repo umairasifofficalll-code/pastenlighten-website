@@ -198,10 +198,10 @@ window.PE_PRICES = {
     "singleSupplement": false,
     "season": "12 to 14 March 2027",
     "includes": [
-      "rooftop for your group",
-      "food",
-      "kites and string",
-      "DJ"
+      "private rooftop for your group",
+      "buffet and barbecue night",
+      "kites and approved strings",
+      "DJ night"
     ]
   },
   "punjab-village-life": {
