@@ -172,7 +172,7 @@ window.PE_PRICES = {
     ]
   },
   "lahore-night-heritage-food": {
-    "name": "Lahore Night Heritage & Food Tour",
+    "name": "Lahore Night Heritage & Walled City Tour",
     "region": "Lahore",
     "duration": "Evening, 7:30 pm to 10:30 pm (Mon to Thu)",
     "start": "Lahore",
