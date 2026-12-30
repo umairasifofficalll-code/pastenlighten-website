@@ -152,6 +152,14 @@
               <p id="dateErr" class="err">Please choose a date from today onwards.</p>
               <label class="mt-2 flex items-center gap-2 text-sm text-slate-600"><input id="flexible" name="flexible" type="checkbox" class="accent-brand-800"> My dates are flexible</label>
             </div>
+            <div id="slotWrap" class="hidden sm:col-span-2">
+              <span class="label">Time slot (half-day tour)</span>
+              <div class="grid sm:grid-cols-2 gap-2">
+                <label class="choice"><input type="radio" name="slot" value="10:00 am to 1:30 pm"> 10:00 am to 1:30 pm</label>
+                <label class="choice"><input type="radio" name="slot" value="2:30 pm to 6:00 pm"> 2:30 pm to 6:00 pm</label>
+              </div>
+              <p id="slotErr" class="err">Please choose a time slot.</p>
+            </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="label" for="adults">Adults</label>
@@ -325,13 +333,13 @@
   // Tours offered. Public solo prices come from js/prices.js; group prices are confirmed in writing by the team.
   // To add a tour, add a line. id is what ?tour= links use.
   var TOURS = [
-    { group: 'Lahore', id: 'lahore-heritage-walk', name: 'Lahore Fort & Walled City Heritage Walk', duration: 'Half day, 3–4 hours', start: 'Lahore', multi: false },
+    { group: 'Lahore', id: 'lahore-heritage-walk', name: 'Lahore Fort & Walled City Heritage Walk', duration: 'Half day, 4 hours', start: 'Lahore', multi: false },
     { group: 'Lahore', id: 'lahore-full-day', name: 'Lahore Full Day Heritage Tour (incl. Wagah Border)', duration: 'Full day, 8–9 hours', start: 'Lahore', multi: false },
-    { group: 'Lahore', id: 'walled-city-rickshaw', name: 'Walled City & Rangila Rickshaw', duration: 'Half day, 4–5 hours', start: 'Lahore', multi: false },
-    { group: 'Lahore', id: 'museums-fort', name: 'Museums & Fort Tour', duration: 'Half day, 4–5 hours', start: 'Lahore', multi: false },
+    { group: 'Lahore', id: 'walled-city-rickshaw', name: 'Walled City & Rangila Rickshaw', duration: 'Half day, 4 hours', start: 'Lahore', multi: false },
+    { group: 'Lahore', id: 'museums-fort', name: 'Museums & Fort Tour', duration: 'Half day, 4 hours', start: 'Lahore', multi: false },
     { group: 'Lahore', id: 'sufi-night', name: 'Night Sufi Shrine Tour', duration: 'Night, from about 9:50 pm', start: 'Lahore', multi: false },
     { group: 'Lahore', id: 'shopping', name: 'Lahore Shopping & Bazaars Tour', duration: 'Evening, 3–4 hours', start: 'Lahore', multi: false },
-    { group: 'Lahore', id: 'shahdara', name: 'Shahdara Complex: Tombs of Jahangir & Noor Jahan', duration: 'Morning or evening, 3–4 hours', start: 'Lahore', multi: false },
+    { group: 'Lahore', id: 'shahdara', name: 'Shahdara Complex: Tombs of Jahangir & Noor Jahan', duration: 'Half day, 4 hours', start: 'Lahore', multi: false },
     { group: 'Lahore', id: 'sheikhupura', name: 'Sheikhupura Fort & Hiran Minar Excursion', duration: 'Full day', start: 'Lahore', multi: false },
     { group: 'Lahore', id: 'lahore-two-day-heritage', name: 'Lahore in Two Days: Heritage, Gardens & Wagah', duration: '2 full days', start: 'Lahore', multi: false },
     { group: 'Lahore', id: 'lahore-night-heritage-food', name: 'Lahore Night Heritage & Food Tour', duration: 'Evening, 7:30 pm to 10:30 pm, Mon to Thu', start: 'Lahore', multi: false },
@@ -429,6 +437,9 @@
     return (bs && bs.meeting_point) || MEET_DEFAULT;
   }
   // Pickup only when the guest has transport; otherwise they meet the guide at the meeting point
+  var SLOT_TOURS = ['lahore-heritage-walk', 'walled-city-rickshaw', 'museums-fort', 'shahdara'];
+  function slotTour() { return SLOT_TOURS.indexOf(tourSel.value) !== -1; }
+  function slotVal() { var r = form.querySelector('input[name="slot"]:checked'); return slotTour() && r ? r.value : ''; }
   function needsPickup(t) {
     if (!t || t.id === 'custom') return true;
     if (!$('transportAsk').classList.contains('hidden')) return (form.querySelector('input[name="needTransport"]:checked') || {}).value === 'Yes';
@@ -452,7 +463,8 @@
     $('sumPeople').textContent = people();
     var st = form.querySelector('input[name="style"]:checked');
     $('sumStyle').textContent = st ? st.value : '—';
-    $('tourInfo').textContent = t ? (t.duration + ' · starts from ' + t.start) : '';
+    $('tourInfo').textContent = t ? (t.duration + ' · starts from ' + t.start + (slotTour() ? ' · time slots 10:00 am to 1:30 pm or 2:30 pm to 6:00 pm' : '')) : '';
+    $('slotWrap').classList.toggle('hidden', !slotTour());
     // ---- Price calculator (prices from js/prices.js; deposit % from the team's booking terms)
     var priceId = t ? (t.priceId || PRICE_ID[t.id]) : null;
     var P = window.PE_PRICES && t ? window.PE_PRICES.tours[priceId] : null;
@@ -563,6 +575,7 @@
   function validate() {
     var bad = [];
     if (setErr('tour', !tourSel.value)) bad.push('tour');
+    if (setErr('slot', slotTour() && !slotVal())) { bad.push('slotWrap'); }
     if (setErr('date', !$('date').value || $('date').value < (window.PE_BOOKING_MIN_DATE || todayISO))) bad.push('date');
     var ex = window.PEBooking ? PEBooking.extras(form) : { missing: [] };
     var exErr = $('extrasErr');
@@ -590,6 +603,7 @@
       t.id === 'custom' && v('customPlaces') ? '*Places:* ' + v('customPlaces') : null,
       '*Style:* ' + style,
       '*Start date:* ' + fmtDate(v('date')) + ($('flexible').checked ? ' (dates are flexible)' : ''),
+      slotVal() ? '*Time slot:* ' + slotVal() : null,
       '*Travellers:* ' + people(),
       '*Transport:* ' + transportText(),
       lastEstimate ? '*Price:* US$' + lastEstimate.pp + ' per person (' + lastEstimate.label + ')' + (lastEstimate.car ? ' + US$' + lastEstimate.car + ' car with driver' : '') + ', estimated total US$' + Math.round(lastEstimate.total).toLocaleString('en-US') : null,
@@ -621,11 +635,11 @@
         tour: t ? t.name : tourSel.value, tour_id: tourSel.value,
         style: (form.querySelector('input[name="style"]:checked') || {}).value || '',
         transport: transportText(), custom_places: t && t.id === 'custom' ? val('customPlaces') : '',
-        date: val('date'), flexible: $('flexible').checked,
+        date: val('date'), time_slot: slotVal(), flexible: $('flexible').checked,
         adults: parseInt($('adults').value, 10) || 1, children: parseInt($('children').value, 10) || 0,
         pickup: needsPickup(t) ? val('pickup') : 'Meeting point: ' + meetingText(t), stay: t && t.multi ? val('stay') : '',
         name: val('name'), country: val('country'), phone: val('phone'), email: val('email'),
-        language: val('language'), heard: val('heard'), notes: val('notes'), consent: $('consent').checked, via: lastVia,
+        language: val('language'), heard: val('heard'), notes: (slotVal() ? 'Time slot: ' + slotVal() + '\n' : '') + val('notes'), consent: $('consent').checked, via: lastVia,
         extras: window.PEBooking ? PEBooking.extras(form).list : [],
         // price shown to the guest at the time of the request (estimate, confirmed in writing later)
         price_per_person: lastEstimate ? 'US$' + lastEstimate.pp + ' (' + lastEstimate.label + ')' : '',
@@ -638,10 +652,11 @@
     var v = function (id) { return ($(id).value || '').trim(); };
     return [
       ['Tour', t ? t.name : tourSel.value],
-      ['Start date', fmtDate(v('date')) + ($('flexible').checked ? ' (flexible)' : '')],
+      ['Start date', fmtDate(v('date')) + ($('flexible').checked ? ' (flexible)' : '')]
+    ].concat(slotVal() ? [['Time slot', slotVal()]] : []).concat([
       ['Travellers', people()],
       ['Transport', transportText()]
-    ].concat(lastEstimate ? [['Price per person', 'US$' + lastEstimate.pp + ' (' + lastEstimate.label + ')']]
+    ]).concat(lastEstimate ? [['Price per person', 'US$' + lastEstimate.pp + ' (' + lastEstimate.label + ')']]
       .concat(lastEstimate.car ? [['Car with driver', '+US$' + lastEstimate.car]] : [])
       .concat([['Estimated total', 'US$' + Math.round(lastEstimate.total).toLocaleString('en-US')]]) : []).concat([
       ['Name', v('name')],

@@ -14,7 +14,7 @@ window.PE_PRICES = {
   "L-WALK": {
     "name": "Lahore Fort & Walled City Heritage Walk",
     "region": "Lahore",
-    "duration": "Half day, 3–4 hours",
+    "duration": "Half day, 4 hours",
     "start": "Lahore",
     "solo": 70,
     "prices": { "solo": 70, "twoTraveller": 55, "threeToFour": 45, "fiveToEight": 40, "ninePlus": 35, "shared": 40 },
@@ -50,7 +50,7 @@ window.PE_PRICES = {
   "L2": {
     "name": "Walled City & Rangila Rickshaw",
     "region": "Lahore",
-    "duration": "Half day, 4–5 hours",
+    "duration": "Half day, 4 hours",
     "start": "Lahore",
     "solo": 85,
     "prices": { "solo": 85, "twoTraveller": 70, "threeToFour": 65, "fiveToEight": 50, "ninePlus": 45, "shared": 50 },
@@ -68,7 +68,7 @@ window.PE_PRICES = {
   "L3": {
     "name": "Museums & Fort Tour",
     "region": "Lahore",
-    "duration": "Half day, 4–5 hours",
+    "duration": "Half day, 4 hours",
     "start": "Lahore",
     "solo": 70,
     "prices": { "solo": 70, "twoTraveller": 55, "threeToFour": 45, "fiveToEight": 40, "ninePlus": 35, "shared": 40 },
@@ -119,7 +119,7 @@ window.PE_PRICES = {
   "L6": {
     "name": "Shahdara Complex: Tombs of Jahangir & Noor Jahan",
     "region": "Lahore",
-    "duration": "Morning or evening, 3–4 hours",
+    "duration": "Half day, 4 hours",
     "start": "Lahore",
     "solo": 50,
     "prices": { "solo": 50, "twoTraveller": 40, "threeToFour": 40, "fiveToEight": 35, "ninePlus": 30, "shared": 35 },
