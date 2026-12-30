@@ -2566,6 +2566,10 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
             </select>
           </div>
         </div>
+        <div>
+          <label for="bookingTime" id="bookingTimeLabel" class="block font-semibold uppercase text-slate-500 mb-0.5">Preferred Start Time</label>
+          <select id="bookingTime" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-700 focus:outline-none bg-white"></select>
+        </div>
         <div id="bookingTransportWrap" class="hidden rounded-lg border border-slate-200 bg-slate-50 p-2.5">
           <label for="bookingTransport" class="block font-semibold uppercase text-slate-500 mb-0.5">Do you need transport?</label>
           <select id="bookingTransport" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-700 focus:outline-none bg-white">
@@ -3129,7 +3133,25 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
       const fee = car ? PE_TRANSPORT.fee(id, n) : 0;
       return { id, rule, car, n, pp, fee, total: pp ? pp * n + fee : null, tour: t };
     }
+    // Time field in the quick booking pop-up: the four half-day Lahore tours must pick one of two slots.
+    const HALF_DAY_RE = /(lahore fort & walled city|walled city & rangila|museums & fort|shahdara)/i;
+    function updateBookingTime() {
+      const sel = document.getElementById('bookingTime'); if (!sel) return;
+      const half = HALF_DAY_RE.test(document.getElementById('modalTourSelect')?.value || '');
+      const mode = half ? 'half' : 'any';
+      if (sel.dataset.mode === mode) return;
+      const keep = sel.value;
+      const list = half ? ['10:00 am to 1:30 pm', '2:30 pm to 6:00 pm'] : ['Early morning (before 10:00 am)', '10:00 am to 1:30 pm', '2:30 pm to 6:00 pm', 'Evening / night (after 6:00 pm)'];
+      sel.innerHTML = '';
+      sel.add(new Option(half ? 'Choose a time slot…' : 'Flexible, suggest the best time', ''));
+      list.forEach(x => sel.add(new Option(x, x)));
+      if (list.includes(keep)) sel.value = keep;
+      sel.required = half;
+      sel.dataset.mode = mode;
+      document.getElementById('bookingTimeLabel').textContent = half ? 'Time Slot (half-day tour)' : 'Preferred Start Time (optional)';
+    }
     function updateQuickBooking() {
+      updateBookingTime();
       const q = quickBookingPrice(), wrap = document.getElementById('bookingTransportWrap'), line = document.getElementById('bookingPriceLine');
       if (!wrap || !line) return;
       wrap.classList.toggle('hidden', !q.rule);
@@ -3152,9 +3174,9 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
       const transport = q.rule ? (q.car ? 'Yes, car with driver (pickup and drop-off)' : 'No transport (we meet the guide)') : '';
       const priceText = q.pp ? `US$${q.pp} per person × ${q.n}${q.fee ? ` + US$${q.fee} car with driver` : ''} = US$${q.total.toLocaleString('en-US')}` : '';
       const saved = window.PEBackend ? window.PEBackend.save('quick_booking', {
-        name: val('bookingName'), phone: val('bookingPhone'), date: val('bookingDate'),
+        name: val('bookingName'), phone: val('bookingPhone'), date: val('bookingDate'), start_time: val('bookingTime'),
         guests: parseInt(val('bookingGuests'), 10) || 1, tour: val('modalTourSelect'),
-        notes: [transport ? 'Transport: ' + transport : '', priceText ? 'Website price: ' + priceText : '', val('bookingNotes')].filter(Boolean).join('\n'),
+        notes: [val('bookingTime') ? 'Preferred start time: ' + val('bookingTime') : '', transport ? 'Transport: ' + transport : '', priceText ? 'Website price: ' + priceText : '', val('bookingNotes')].filter(Boolean).join('\n'),
         extras: ex.list
       }, e.target) : null;
       closeBookingModal();
@@ -3164,6 +3186,7 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
         `*Name:* ${val('bookingName')}`,
         `*Phone:* ${val('bookingPhone')}`,
         `*Date:* ${val('bookingDate')}`,
+        val('bookingTime') ? `*Time:* ${val('bookingTime')}` : '',
         `*Guests:* ${val('bookingGuests')}`,
         `*Tour:* ${val('modalTourSelect')}`,
         transport ? `*Transport:* ${transport}` : '',
@@ -3174,7 +3197,7 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
       openWhatsApp(waLines);
       if (window.PEConfirm) window.PEConfirm.show({
         channel: 'whatsapp', name: val('bookingName'), saved,
-        details: [['Tour', val('modalTourSelect')], ['Date', val('bookingDate')], ['Guests', val('bookingGuests')]]
+        details: [['Tour', val('modalTourSelect')], ['Date', val('bookingDate')]].concat(val('bookingTime') ? [['Time', val('bookingTime')]] : []).concat([['Guests', val('bookingGuests')]])
           .concat(transport ? [['Transport', transport]] : []).concat(priceText ? [['Price', priceText]] : [])
           .concat(ex.rows).concat([['Name', val('bookingName')], ['Phone', val('bookingPhone')]]),
         whatsappText: waLines.filter(Boolean).join('\n')

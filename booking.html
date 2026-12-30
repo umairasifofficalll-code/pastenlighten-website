@@ -152,12 +152,9 @@
               <p id="dateErr" class="err">Please choose a date from today onwards.</p>
               <label class="mt-2 flex items-center gap-2 text-sm text-slate-600"><input id="flexible" name="flexible" type="checkbox" class="accent-brand-800"> My dates are flexible</label>
             </div>
-            <div id="slotWrap" class="hidden sm:col-span-2">
-              <span class="label">Time slot (half-day tour)</span>
-              <div class="grid sm:grid-cols-2 gap-2">
-                <label class="choice"><input type="radio" name="slot" value="10:00 am to 1:30 pm"> 10:00 am to 1:30 pm</label>
-                <label class="choice"><input type="radio" name="slot" value="2:30 pm to 6:00 pm"> 2:30 pm to 6:00 pm</label>
-              </div>
+            <div id="slotWrap" class="sm:col-span-2">
+              <label class="label" for="slot" id="slotLabel">Preferred start time</label>
+              <select id="slot" name="slot" class="field" aria-describedby="slotErr"></select>
               <p id="slotErr" class="err">Please choose a time slot.</p>
             </div>
             <div class="grid grid-cols-2 gap-3">
@@ -439,7 +436,23 @@
   // Pickup only when the guest has transport; otherwise they meet the guide at the meeting point
   var SLOT_TOURS = ['lahore-heritage-walk', 'walled-city-rickshaw', 'museums-fort', 'shahdara'];
   function slotTour() { return SLOT_TOURS.indexOf(tourSel.value) !== -1; }
-  function slotVal() { var r = form.querySelector('input[name="slot"]:checked'); return slotTour() && r ? r.value : ''; }
+  function slotVal() { return ($('slot').value || '').trim(); }
+  var HALF_SLOTS = ['10:00 am to 1:30 pm', '2:30 pm to 6:00 pm'];
+  var GENERAL_TIMES = ['Early morning (before 10:00 am)', '10:00 am to 1:30 pm', '2:30 pm to 6:00 pm', 'Evening / night (after 6:00 pm)'];
+  var slotMode = null;
+  function buildSlot() {
+    var mode = slotTour() ? 'half' : 'any';
+    if (mode === slotMode) return;
+    var sel = $('slot'), keep = sel.value, list = mode === 'half' ? HALF_SLOTS : GENERAL_TIMES;
+    sel.innerHTML = '';
+    var first = document.createElement('option'); first.value = '';
+    first.textContent = mode === 'half' ? 'Choose a time slot…' : 'Flexible, suggest the best time';
+    sel.appendChild(first);
+    list.forEach(function (x) { var o = document.createElement('option'); o.value = x; o.textContent = x; sel.appendChild(o); });
+    if (list.indexOf(keep) !== -1) sel.value = keep;
+    $('slotLabel').textContent = mode === 'half' ? 'Time slot (required for half-day tours)' : 'Preferred start time (optional)';
+    slotMode = mode;
+  }
   function needsPickup(t) {
     if (!t || t.id === 'custom') return true;
     if (!$('transportAsk').classList.contains('hidden')) return (form.querySelector('input[name="needTransport"]:checked') || {}).value === 'Yes';
@@ -464,7 +477,7 @@
     var st = form.querySelector('input[name="style"]:checked');
     $('sumStyle').textContent = st ? st.value : '—';
     $('tourInfo').textContent = t ? (t.duration + ' · starts from ' + t.start + (slotTour() ? ' · time slots 10:00 am to 1:30 pm or 2:30 pm to 6:00 pm' : '')) : '';
-    $('slotWrap').classList.toggle('hidden', !slotTour());
+    buildSlot();
     // ---- Price calculator (prices from js/prices.js; deposit % from the team's booking terms)
     var priceId = t ? (t.priceId || PRICE_ID[t.id]) : null;
     var P = window.PE_PRICES && t ? window.PE_PRICES.tours[priceId] : null;
