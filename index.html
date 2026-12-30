@@ -1753,6 +1753,23 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
             </div>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div>
+              <label for="custDate" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Preferred Start Date</label>
+              <input type="date" id="custDate" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-brand-700 focus:outline-none" />
+            </div>
+            <div>
+              <label for="custTime" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Preferred Start Time</label>
+              <select id="custTime" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-brand-700 focus:outline-none">
+                <option value="">Flexible, suggest the best time</option>
+                <option value="Early morning (before 10:00 am)">Early morning (before 10:00 am)</option>
+                <option value="10:00 am to 1:30 pm">Half-day slot: 10:00 am to 1:30 pm</option>
+                <option value="2:30 pm to 6:00 pm">Half-day slot: 2:30 pm to 6:00 pm</option>
+                <option value="Evening / night (after 6:00 pm)">Evening / night (after 6:00 pm)</option>
+              </select>
+            </div>
+          </div>
+
           <div id="customTourSummary" class="mb-4 p-4 sm:p-5 rounded-2xl bg-brand-950/90 border border-emerald-400/20 shadow-inner text-white" aria-live="polite">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div><div class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">Your tour summary</div><div class="text-xs text-stone-300 mt-1">This is what we'll plan for you. Change anything above and it updates here.</div></div>
@@ -2930,7 +2947,8 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
         name: val('custName'), phone: val('custPhone'), start_city: val('custStartCity'), format: val('custFormat'),
         transport: val('custTransport'), days: parseInt(val('custDays'), 10) || 1, guests: parseInt(val('custGuests'), 10) || 1,
         destinations: customDestinations().map(d => d.slice(0, 80)),
-        notes: ['Hotel: ' + val('custHotel'), document.getElementById('custOtherOn')?.checked && val('custOther') ? 'Other places: ' + val('custOther') : '', val('custNotes')].filter(Boolean).join('\n'),
+        start_date: val('custDate'), start_time: val('custTime'),
+        notes: ['Hotel: ' + val('custHotel'), val('custDate') ? 'Preferred start date: ' + val('custDate') : '', val('custTime') ? 'Preferred start time: ' + val('custTime') : '', document.getElementById('custOtherOn')?.checked && val('custOther') ? 'Other places: ' + val('custOther') : '', val('custNotes')].filter(Boolean).join('\n'),
         extras: ex.list
       }, e.target) : null;
       const waLines = [
@@ -2943,6 +2961,8 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
         `*Transport:* ${val('custTransport')}`,
         (!window.PEBooking || PEBooking.feature('hotel')) ? `*Hotel:* ${val('custHotel')}` : '',
         `*Days:* ${val('custDays')}`,
+        val('custDate') ? `*Preferred start date:* ${val('custDate')}` : '',
+        val('custTime') ? `*Preferred start time:* ${val('custTime')}` : '',
         `*Guests:* ${val('custGuests')}`,
         `*Destinations:* ${dests || 'Not selected'}`,
         ...ex.rows.map(([k, v]) => `*${k}:* ${v}`),
@@ -2955,6 +2975,7 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
         channel: 'whatsapp', title: 'Custom tour request ready!', name: val('custName'), saved,
         message: 'WhatsApp has opened with your custom tour plan already written. Press Send there so our team can build your quote.',
         details: [['Starting city', val('custStartCity')], ['Length', (val('custDays') || '1') + ' day(s)'], ['Guests', val('custGuests')],
+                  ['Start date', val('custDate') || 'Flexible'], ['Start time', val('custTime') || 'Flexible'],
                   ['Hotel', val('custHotel')], ['Destinations', dests || 'Not selected yet']].concat(ex.rows).concat([['Name', val('custName')], ['Phone', val('custPhone')]]),
         whatsappText: waLines.filter(Boolean).join('\n')
       });
@@ -4153,6 +4174,8 @@ function updateCustomQuote(){
   ['Hotel',v('custHotel')],
   ['Length',days+' day'+(days>1?'s':'')],
   ['Guests',guests+' guest'+(guests>1?'s':'')],
+  ['Start date',v('custDate')||'Flexible'],
+  ['Start time',v('custTime')||'Flexible'],
   ['Lead traveller',v('custName')||'Add your name below']
  ];
  if(v('custNotes'))rows.push(['Preferences',v('custNotes')]);
@@ -4165,6 +4188,7 @@ document.addEventListener('pe:terms',()=>updateCustomQuote());
 document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('input[name="custDest"]').forEach(el=>el.addEventListener('change',updateCustomQuote));
  ['custOtherOn','custOther'].forEach(id=>{const e=document.getElementById(id);e?.addEventListener('input',updateCustomQuote);e?.addEventListener('change',()=>{updateCustomQuote();if(id==='custOtherOn'&&e.checked)document.getElementById('custOther')?.focus();});});
+ const cd=document.getElementById('custDate');if(cd){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());cd.min=d.toISOString().slice(0,10);}
  const ctf=document.getElementById('customTourForm');ctf?.addEventListener('input',updateCustomQuote);ctf?.addEventListener('change',updateCustomQuote);
 });
 </script>
