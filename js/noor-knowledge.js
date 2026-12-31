@@ -222,7 +222,7 @@
     { id: 'pack', when: /\b(pack|packing|bring|what (to|should i) (wear|bring|pack)|clothes|clothing|luggage|shoes)\b/,
       answer: function (q) {
         if (/mosque|shrine|temple/.test(q)) return null;
-        return 'What to pack:\n• Modest, loose clothes covering shoulders and knees (and a scarf for women, for mosques)\n• Comfortable walking shoes, easy to slip off at mosques\n• For the north: warm layers and a jacket even in summer, as evenings are cold; sunscreen and sunglasses\n• Power bank, small rupee notes, a reusable water bottle\n• Copies of your passport and visa';
+        return 'What to pack:\n• Modest, loose clothes covering shoulders, arms and legs (and a scarf for women, for mosques)\n• Comfortable walking shoes, easy to slip off at mosques\n• For the north: warm layers and a jacket even in summer, as evenings are cold; sunscreen and sunglasses\n• Power bank, small rupee notes, a reusable water bottle\n• Copies of your passport and visa';
       } },
 
     // ---------- distances & travel times

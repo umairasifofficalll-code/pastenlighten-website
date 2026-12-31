@@ -192,7 +192,7 @@ function page(card) {
           <h2 class="font-cinzel text-2xl font-bold text-brand-900">Good to know</h2>
           <ul class="mt-4 space-y-2 text-slate-700 list-disc pl-5">
             <li>${d.flat ? 'Priced per person at one flat rate for any group size. Ask us about timing and the route.' : 'Private for just you and your group by default' + (p.prices.shared != null ? ', or join a shared small group at the shared price' : '') + '. Ask us to adjust the route or timing.'}</li>
-            ${/Lahore|Islamabad|South Punjab/.test(p.region) ? '<li>Dress modestly for mosques and shrines (shoulders and knees covered); women may want a light scarf. Shoes come off inside.</li>' : '<li>Mountain roads can close for weather or landslides; we keep a flexible plan and tell you early about any change.</li>'}
+            ${/Lahore|Islamabad|South Punjab/.test(p.region) ? '<li>Dress modestly for mosques and shrines (shoulders, arms and legs covered); women should bring a scarf for the hair. Shoes come off inside.</li>' : '<li>Mountain roads can close for weather or landslides; we keep a flexible plan and tell you early about any change.</li>'}
             ${(d.good || []).map((g) => '<li>' + esc(g) + '</li>').join('\n            ')}
             <li>${d.meeting ? esc(d.meeting) + ' ' : ''}We confirm your exact meeting point or pickup in your written quote. Our base is on Fort Road in Lahore's Walled City (<a class="font-semibold text-brand-800 underline" href="https://maps.google.com/?cid=13829944828917755770" target="_blank" rel="noopener">see us on Google Maps</a>).</li>
             ${card.guide ? `<li>Read our free guide before you go: <a class="font-semibold text-brand-800 underline" href="../${card.guide}">travel tips for this trip</a>.</li>` : ''}
