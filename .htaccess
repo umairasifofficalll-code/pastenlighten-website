@@ -45,6 +45,9 @@ RewriteRule ^testimonials/?$ https://pastenlighten.com/reviews.html [R=301,L]
 RewriteRule ^contact-us/?$ https://pastenlighten.com/booking.html [R=301,L]
 RewriteRule ^photo-gallery/?$ https://pastenlighten.com/ [R=301,L]
 
+# Comparison post replaced by a guide to our own tours (31 Dec 2026)
+RewriteRule ^blog/lahore-tours-compared-official-free-private(?:\.html)?$ https://pastenlighten.com/blog/which-lahore-tour-to-choose.html [R=301,L]
+
 # Blog posts written in the admin that also have their own page (blog/<slug>.html): send visitors there,
 # so Google indexes one address per article
 RewriteCond %{QUERY_STRING} (?:^|&)slug=([a-z0-9-]{1,60})(?:&|$)
