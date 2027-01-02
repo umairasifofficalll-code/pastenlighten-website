@@ -64,7 +64,7 @@ const TIERS = [
 ];
 const REGION_LABEL = { lahore: 'Lahore', islamabad: 'Islamabad', 'northern-pakistan': 'Northern Pakistan', 'south-punjab': 'South Punjab' };
 
-const TRUST = `<p class="mt-4 text-sm text-slate-600"><i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i> Rated 5.0 on Google from 41 reviews (checked 31 Oct 2026) · <a href="https://www.google.com/maps/place/PastenlightenTours/@31.5861793,74.3141325,17z/data=!4m8!3m7!1s0xa16ae1387f0138cf:0xbfedd58c36e4af7a!8m2!3d31.5861793!4d74.3141325!9m1!1b1!16s%2Fg%2F11x7pqtqcw?hl=en" class="underline" target="_blank" rel="noopener">read them on Google</a> · Led by <a href="../guide.html" class="underline">Bilawal</a></p>`;
+const TRUST = `<p class="mt-4 text-sm text-slate-600"><i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i> Rated 5.0 on Google from 47 reviews (checked 2 Jan 2027) · <a href="https://www.google.com/maps/place/PastenlightenTours/@31.5861793,74.3141325,17z/data=!4m8!3m7!1s0xa16ae1387f0138cf:0xbfedd58c36e4af7a!8m2!3d31.5861793!4d74.3141325!9m1!1b1!16s%2Fg%2F11x7pqtqcw?hl=en" class="underline" target="_blank" rel="noopener">read them on Google</a> · Led by <a href="../guide.html" class="underline">Bilawal</a></p>`;
 
 function page(card) {
   const p = PRICES.tours[card.id];
@@ -250,6 +250,9 @@ function page(card) {
 let n = 0;
 for (const card of cards) {
   if (ONLY.length && !ONLY.includes(card.slug)) continue;
+  // Pages with guest photos or hand-written sections: rebuilding would remove them.
+  const out = path.join(ROOT, 'tours', card.slug + '.html');
+  if (fs.existsSync(out) && fs.readFileSync(out, 'utf8').includes('data-guest-photos')) { console.warn('skip (hand-edited):', card.slug); continue; }
   if (!PRICES.tours[card.id]) { console.warn('skip (no price):', card.id); continue; }
   fs.writeFileSync(path.join(ROOT, 'tours', card.slug + '.html'), page(card));
   n++;
