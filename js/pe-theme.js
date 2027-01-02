@@ -44,7 +44,7 @@
   function loadBasant() {
     if (window.PEBasant) { PEBasant.start(ROOT); return; }
     if (document.getElementById('pe-basant-js')) return;
-    var s = document.createElement('script'); s.id = 'pe-basant-js'; s.src = ROOT + 'js/pe-basant.js?v=20270102-1';
+    var s = document.createElement('script'); s.id = 'pe-basant-js'; s.src = ROOT + 'js/pe-basant.js?v=20270102-2';
     s.onload = function () { if (window.PEBasant && window.PE_THEME && window.PE_THEME.decoration === 'kites') PEBasant.start(ROOT); };
     document.head.appendChild(s);
   }
