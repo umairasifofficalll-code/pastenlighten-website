@@ -32,6 +32,23 @@
   function onReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   var DECOR = { crescent: '🌙', flag: '🇵🇰', kites: '🪁', snow: '❄️', lights: '✨' };
 
+  // The Basant theme (decoration "kites") has its own look in js/pe-basant.js. The theme's first-draft colours and photo
+  // are upgraded here; anything the team changes in Admin is left exactly as they set it.
+  function basant(t) {
+    if (!t || t.decoration !== 'kites') return t;
+    var c = t.colors || {}, h = t.hero || {};
+    if (c.brand === '#2f3b0a') t.colors = { brand: '#0b3540', gold: '#ffc928', action: '#047857', label: '#a8341a', cream: '#fffaf0', sand: '#ffeecb' };
+    if (h.image === 'images/lahore-walled-city-delhi-gate.webp') h.image = 'images/basant-2027-lahore-cover-v2.webp';
+    return t;
+  }
+  function loadBasant() {
+    if (window.PEBasant) { PEBasant.start(ROOT); return; }
+    if (document.getElementById('pe-basant-js')) return;
+    var s = document.createElement('script'); s.id = 'pe-basant-js'; s.src = ROOT + 'js/pe-basant.js?v=20270102-1';
+    s.onload = function () { if (window.PEBasant && window.PE_THEME && window.PE_THEME.decoration === 'kites') PEBasant.start(ROOT); };
+    document.head.appendChild(s);
+  }
+
   // ---------------------------------------------------------------- colours & font (works before <body> exists)
   function css(t) {
     var c = t.colors || {}, b = hex(c.brand, '#0a261e'), g = hex(c.gold, '#f59e0b'), a = hex(c.action, '#047857'),
@@ -98,7 +115,7 @@
   function remember(t, what) { try { localStorage.setItem('pe_theme_' + what + '_' + t.version, '1'); } catch (e) {} }
 
   function clearBlocks() {
-    document.querySelectorAll('.pe-bar,.pe-offer,.pe-pop,.pe-snow,.pe-lights,.pe-featured-ribbon,.pe-hero-badge').forEach(function (n) { n.remove(); });
+    document.querySelectorAll('.pe-bar,.pe-offer,.pe-pop,.pe-snow,.pe-lights,.pe-featured-ribbon,.pe-hero-badge,.pe-hero-campaign').forEach(function (n) { n.remove(); });
   }
 
   function bar(t) {
@@ -232,6 +249,7 @@
     if (home) document.body.classList.add('pe-home');
     bar(t);
     if (home) { hero(t); noor(t); offer(t); featured(t); popup(t); }
+    if (t.decoration === 'kites') loadBasant();
     if (t.preview) { var tag = el('div', 'pe-preview-tag', 'Preview: ' + t.name + ' (only you see this)'); document.body.appendChild(tag); }
   }
 
@@ -240,6 +258,8 @@
     if (sig === applied) return;
     var hadPage = applied && applied !== 'none';
     applied = sig;
+    basant(t);
+    document.documentElement.classList.toggle('pe-basant', !!t && t.decoration === 'kites');
     applyStyles(t);
     onReady(function () {
       if (hadPage && !t) { location.reload(); return; }       // a theme was switched off: restore the original page
