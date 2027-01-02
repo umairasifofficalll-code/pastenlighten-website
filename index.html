@@ -402,7 +402,7 @@ html.dark-mode .bg-accent-gold.text-brand-900,html.dark-mode .bg-accent-amber.te
 <script src="js/pe-booking-settings.js?v=20261113-1"></script>
 <script src="js/pe-catalog.js?v=20261113-1"></script>
 <script src="js/noor-knowledge.js?v=20270102-1"></script>
-<script src="js/pe-backend.js?v=20270102-1"></script>
+<script src="js/pe-backend.js?v=20270102-2"></script>
 <script src="js/booking-confirm.js?v=20261027-1" defer></script>
 <style>.pe-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;opacity:0}</style>
 <style id="map-render-fix">
@@ -3452,7 +3452,7 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
         return 'Our website accepts requests for private and group tours. Whether a particular departure is private or shared depends on the arrangement confirmed by our team. Request details at https://pastenlighten.com/booking.html.';
       }
       if (is(/\bbad weather\b/, /\bweather is bad\b/, /\bweather.*tour\b/)) {
-        return 'Mountain weather can affect road access, sightseeing, and safety. Contact our team before departure if conditions are poor. Any rescheduling or refund options depend on your written booking terms; I cannot promise a specific outcome without those terms.';
+        return 'Mountain weather can affect road access, sightseeing, and safety. Contact our team before departure if conditions are poor. ' + (((window.PE_TERMS || {}).terms || {}).our_cancellation || 'Rescheduling and refund terms are on the Booking & Payment page (booking-payment.html).');
       }
       if (is(/\binternational tourists\b/, /\binternational tourists visiting pakistan\b/, /\bforeign tourists\b/)) {
         return 'Yes, our international price list is in USD and several packages list English-speaking guides. International visitors should confirm visa and travel-document requirements, seasonal access, pickup arrangements, and package inclusions before travelling.';
@@ -3673,7 +3673,7 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
       handleUserMessage({ preventDefault() {} });
     }
 
-    // Save each question for the team (js/pe-backend.js?v=20270102-1 → backend /api/noor-log). No names; contact details are removed.
+    // Save each question for the team (js/pe-backend.js?v=20270102-2 → backend /api/noor-log). No names; contact details are removed.
     function noorLog(question, topic, answered, answer) {
       try { if (window.PEBackend && PEBackend.logNoor) PEBackend.logNoor({ question, topic, answered, answer }); } catch (_) {}
     }

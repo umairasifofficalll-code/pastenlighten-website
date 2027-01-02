@@ -39,12 +39,14 @@
     "deposit": "Half-day and one-day tours need a 20% advance. Tours of two days or more need a 30% advance. Please book half-day and one-day tours at least 5 to 6 hours before, and longer tours 7 days before (5 days at the latest).",
     "payment_methods": "Pay the advance online by Wise. You can also pay the full amount by Wise if you prefer. We send the payment details with your written quote.",
     "balance": "Half-day and one-day tours: pay the rest on the day or after the tour. Longer tours: pay the rest on the first day, when you meet Bilawal.",
-    "cancellation": "Cancel 48 hours or more before your tour starts and we refund everything you have paid. Cancel 24 hours or less before, and there is no refund. Between 48 and 24 hours before, message us on WhatsApp and we will confirm what applies. If you book less than 48 hours before the tour, the advance is non-refundable."
+    "cancellation": "Cancel 48 hours or more before your tour starts and we refund everything you have paid. Cancel 24 hours or less before, and there is no refund, because your tickets have already been bought. Between 48 and 24 hours before, message us on WhatsApp and we will confirm what applies. If you book less than 48 hours before the tour, the advance is non-refundable.",
+    "date_changes": "You can change your tour date. Tell us on WhatsApp as early as you can, so we can check the new date and confirm it for you.",
+    "our_cancellation": "If weather, closed roads or safety stop your tour, Bilawal will contact you and offer another date. If you would rather have a refund, you get a full refund when this is 48 hours or more before the tour. Closer to the tour than that, Bilawal will agree what happens with you directly."
   };
-  var DEFAULT_LABELS = { deposit: 'Deposit to confirm a booking', payment_methods: 'How to pay from abroad', balance: 'When the rest is paid', cancellation: 'Cancellation & refunds' };
-  var DEFAULT_UPDATED = '2027-01-02T20:30:00+05:00';
+  var DEFAULT_LABELS = { deposit: 'Deposit to confirm a booking', payment_methods: 'How to pay from abroad', balance: 'When the rest is paid', cancellation: 'Cancellation & refunds', date_changes: 'Changing your dates', our_cancellation: 'If we have to cancel (weather, roads, safety)' };
+  var DEFAULT_UPDATED = '2027-01-02T20:50:00+05:00';
   function withDefaults(j) {
-    var out = { ok: true, terms: {}, labels: {}, order: ['deposit', 'payment_methods', 'balance', 'cancellation'], updated: DEFAULT_UPDATED }, k;
+    var out = { ok: true, terms: {}, labels: {}, order: ['deposit', 'payment_methods', 'balance', 'cancellation', 'date_changes', 'our_cancellation'], updated: DEFAULT_UPDATED }, k;
     for (k in DEFAULT_TERMS) { out.terms[k] = DEFAULT_TERMS[k]; out.labels[k] = DEFAULT_LABELS[k]; }
     if (j && j.ok) {
       for (k in (j.terms || {})) if (j.terms[k]) out.terms[k] = j.terms[k];
@@ -58,7 +60,7 @@
   function terms() {
     if (termsPromise) return termsPromise;
     var cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem('pe_terms_2') || 'null'); } catch (e) {}
+    try { cached = JSON.parse(sessionStorage.getItem('pe_terms_3') || 'null'); } catch (e) {}
     if (cached && cached.at > Date.now() - 300000) {
       window.PE_TERMS = cached.data;
       termsPromise = Promise.resolve(cached.data);
@@ -70,7 +72,7 @@
         .then(function (j) {
           if (!j || !j.ok) return (window.PE_TERMS = withDefaults(null));
           window.PE_TERMS = j = withDefaults(j);
-          try { sessionStorage.setItem('pe_terms_2', JSON.stringify({ at: Date.now(), data: j })); } catch (e) {}
+          try { sessionStorage.setItem('pe_terms_3', JSON.stringify({ at: Date.now(), data: j })); } catch (e) {}
           return j;
         })
         .catch(function () { return (window.PE_TERMS = withDefaults(null)); });
