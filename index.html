@@ -401,8 +401,8 @@ html.dark-mode .bg-accent-gold.text-brand-900,html.dark-mode .bg-accent-amber.te
 <script src="js/prices.js?v=20261028-2"></script>
 <script src="js/pe-booking-settings.js?v=20261113-1"></script>
 <script src="js/pe-catalog.js?v=20261113-1"></script>
-<script src="js/noor-knowledge.js?v=20261231-1"></script>
-<script src="js/pe-backend.js?v=20261113-1"></script>
+<script src="js/noor-knowledge.js?v=20270102-1"></script>
+<script src="js/pe-backend.js?v=20270102-1"></script>
 <script src="js/booking-confirm.js?v=20261027-1" defer></script>
 <style>.pe-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;opacity:0}</style>
 <style id="map-render-fix">
@@ -3423,7 +3423,9 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
         return 'You can request a tour at https://pastenlighten.com/booking.html or contact our team on WhatsApp at https://wa.me/923344770455. Share your preferred tour, travel dates, number of travellers, starting/pickup location, and special requirements. The team must confirm availability, itinerary, price, and payment terms in writing. Submitting a request does not confirm a booking.';
       }
       if (is(/\bcancel or reschedule\b/, /\bcancellation policy\b/, /\bcancel.*tour\b/, /\breschedule\b/, /\bpay in advance\b/, /\badvance payment\b/, /\bdeposit\b/)) {
-        return 'Cancellation, rescheduling, deposit, and advance-payment terms are not confirmed by the general package data. Please ask the team for the written terms for your specific booking before paying. WhatsApp: https://wa.me/923344770455';
+        const T = (window.PE_TERMS && window.PE_TERMS.terms) || {};
+        const lines = (/deposit|advance/.test(q) ? [T.deposit, T.payment_methods, T.balance] : [T.cancellation, T.date_changes]).filter(Boolean);
+        return (lines.length ? lines.join('\n') + '\n' : '') + 'Full terms: https://pastenlighten.com/booking-payment.html. To change dates or ask a question, WhatsApp us: https://wa.me/923344770455';
       }
       if (!priceWithDetail && is(/\bprice for two people\b/, /\bwhat is the price for two\b/, /\bprice for 2 people\b/, /\bjoin other travellers\b/, /\bjoin.*group\b/, /\bgroup tour\b/, /\b10 people\b/, /\bten people\b/)) {
         return 'Our pricing data has separate tiers for 2 travellers, 3–4, 5–8, and 9+ travellers. Shared departures or joining an existing group depend on availability. Tell us the tour name and dates, or request a quote at https://pastenlighten.com/booking.html. The team will confirm the correct per-person and total price.';
@@ -3671,7 +3673,7 @@ html.dark-mode .pe-intro-points li{color:#e5e7eb}
       handleUserMessage({ preventDefault() {} });
     }
 
-    // Save each question for the team (js/pe-backend.js?v=20261113-1 → backend /api/noor-log). No names; contact details are removed.
+    // Save each question for the team (js/pe-backend.js?v=20270102-1 → backend /api/noor-log). No names; contact details are removed.
     function noorLog(question, topic, answered, answer) {
       try { if (window.PEBackend && PEBackend.logNoor) PEBackend.logNoor({ question, topic, answered, answer }); } catch (_) {}
     }
