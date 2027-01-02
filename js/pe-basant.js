@@ -176,10 +176,40 @@
     }
   }
 
+  // ---------------------------------------------------------------- booking
+  // The note's button opens the booking form of the live Basant tour (Admin > Tours). If that tour is hidden, it opens the Basant guide.
+  var TOUR = 'basant-rooftop-lahore', HASH = '#book-basant';
+  function tour() { return (window.PE_PRICES && PE_PRICES.tours && PE_PRICES.tours[TOUR]) || null; }
+  function isHome() { return !!document.getElementById('toursContainer') && !!document.getElementById('bookingModal') && typeof window.openBookingModal === 'function'; }
+  // In the pop-up, the Basant tour can only be booked for the festival dates.
+  function festivalDates() {
+    var d = document.getElementById('bookingDate'), sel = document.getElementById('modalTourSelect'); if (!d || !sel) return;
+    var today = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
+    if (/basant/i.test(sel.value)) { d.min = today > '2027-03-12' ? today : '2027-03-12'; d.max = '2027-03-14'; if (d.value < d.min || d.value > d.max) d.value = d.min; d.dataset.basant = '1'; }
+    else if (d.dataset.basant) { d.min = today; d.removeAttribute('max'); d.value = ''; delete d.dataset.basant; }
+  }
+  function watchDates() {
+    var sel = document.getElementById('modalTourSelect'); if (!sel || !isHome() || sel.dataset.basant) return;
+    sel.dataset.basant = '1'; sel.addEventListener('change', festivalDates);
+    var open = window.openBookingModal; window.openBookingModal = function () { var out = open.apply(this, arguments); festivalDates(); return out; };
+  }
+  function book() {
+    var t = tour(); if (!t) { location.href = ROOT + GUIDE; return; }
+    var price = document.querySelector('#toursContainer [data-pe-price="' + TOUR + '"]'), card = price && price.closest('.tour-card');
+    if (card) card.scrollIntoView({ behavior: 'auto', block: 'center', inline: 'center' });
+    window.openBookingModal(t.name);
+  }
+  function bookFromLink() {
+    if (location.hash !== HASH || !isHome()) return;
+    var done = false, go = function () { if (done) return; done = true; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} book(); };
+    if (tour()) { setTimeout(go, 300); return; }
+    document.addEventListener('pe:catalog', function () { if (tour()) setTimeout(go, 100); }); setTimeout(go, 8000);
+  }
+
   // ---------------------------------------------------------------- note
   function note() {
     var left = dayText(), path = location.pathname;
-    if (!left || document.querySelector('.pe-note') || /booking|admin|privacy|basant/.test(path)) return;
+    if (!left || location.hash === HASH || document.querySelector('.pe-note') || /booking|admin|privacy|basant/.test(path)) return;
     try { if (Date.now() - Number(localStorage.getItem(NOTE_KEY) || 0) < NOTE_DAYS * 864e5) return; } catch (e) {}
     setTimeout(function () {
       if (document.querySelector('.pe-note')) return;
@@ -190,7 +220,8 @@
       pic.appendChild(img); pic.appendChild(el('span', 'pe-note-days', left));
       var b = el('div', 'pe-note-body'); b.appendChild(el('h2', null, 'Basant is back in Lahore')); b.appendChild(el('p', 'when', DATES + ', Friday to Sunday'));
       b.appendChild(el('p', null, 'Three days of kites over the old city. Dates can change, so check again before you book flights.'));
-      var a = el('a', null, 'Plan your Basant trip'); a.href = ROOT + GUIDE; b.appendChild(a);
+      var a = el('a', null, 'Plan your Basant trip'); a.href = ROOT + 'index.html' + HASH; b.appendChild(a);
+      a.addEventListener('click', function (e) { if (!isHome() || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); n.remove(); document.documentElement.classList.remove('pe-note-open'); book(); });
       var c = el('button', null, '×'); c.type = 'button'; c.setAttribute('aria-label', 'Close Basant note');
       c.addEventListener('click', function () { n.remove(); document.documentElement.classList.remove('pe-note-open'); try { localStorage.setItem(NOTE_KEY, String(Date.now())); } catch (e) {} });
       n.appendChild(pic); n.appendChild(b); n.appendChild(k); n.appendChild(c);
@@ -198,5 +229,5 @@
     }, 2500);
   }
 
-  window.PEBasant = { start: function (root) { ROOT = root; styles(); document.documentElement.classList.add('pe-basant'); hero(); note(); } };
+  window.PEBasant = { start: function (root) { ROOT = root; styles(); document.documentElement.classList.add('pe-basant'); hero(); watchDates(); bookFromLink(); note(); } };
 })();
